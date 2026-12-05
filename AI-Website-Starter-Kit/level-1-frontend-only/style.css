@@ -1,0 +1,73 @@
+/*
+  Sample styles. In your own site, use YOUR colours and fonts
+  so the AI box looks like part of your website, not pasted on.
+*/
+
+/* Design tokens: change these to match your site */
+:root {
+  --brand: #ff6b4a;
+  --text: #1b1a2e;
+  --soft: #f3f2f8;
+  --radius: 12px;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+/* The whole AI box */
+.ai-box {
+  background: var(--soft);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-top: 24px;
+}
+
+/* Where questions and answers appear */
+#ai-chat p {
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+#ai-input {
+  width: 70%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+#ai-send {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Greyed out while we wait for an answer */
+#ai-send:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* Developer panel: small, monospace, scrolls if long */
+.ai-dev pre {
+  background: #1b1a2e;
+  color: #e8e6f5;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  overflow: auto;
+  max-height: 260px;
+}
+
+.ai-note {
+  font-size: 12px;
+  color: #777;
+}

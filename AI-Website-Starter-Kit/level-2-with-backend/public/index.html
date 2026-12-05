@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+  LEVEL 2: public/index.html — the FRONTEND (the "dining area")
+  --------------------------------------------------------------
+  Replace this sample with YOUR website: move your own HTML, CSS, JS and
+  images into this public/ folder, then copy the AI box below into your page.
+
+  Everything in public/ is sent to the browser, so everything here is PUBLIC.
+  That's why there is no key, no model name and no prompt in this folder.
+
+  Open it at http://localhost:3000 (after "npm start"), NOT by double-clicking,
+  otherwise /api/ask can't reach the backend.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Crumbs Bakery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Sweet Crumbs Bakery 🍰</h1>
+  <p>Fresh cakes every day. Open 9am to 9pm.</p>
+
+  <!-- ===================== AI BOX START ===================== -->
+  <div class="ai-box">
+    <h3>Ask our assistant</h3>
+    <!-- maxlength is for convenience only. The real check is in server.js. -->
+    <input id="ai-input" maxlength="300" placeholder="Type your question...">
+    <button id="ai-send">Ask</button>
+    <!-- The answer appears here (as plain text, safe from XSS). -->
+    <p id="ai-answer"></p>
+    <p class="ai-note">AI answers may be wrong.</p>
+  </div>
+  <!-- ====================== AI BOX END ====================== -->
+
+  <script src="script.js"></script>
+</body>
+</html>

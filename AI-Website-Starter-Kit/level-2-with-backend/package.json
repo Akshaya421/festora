@@ -1,0 +1,16 @@
+{
+  "name": "my-ai-app",
+  "version": "1.0.0",
+  "description": "Level 2 of the AI website workshop: a small backend that keeps the Gemini key secret",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file=.env server.js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

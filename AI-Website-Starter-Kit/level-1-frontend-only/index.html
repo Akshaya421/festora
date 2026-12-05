@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  LEVEL 1: FRONTEND ONLY  (practice on your own computer only!)
+  ----------------------------------------------------------------
+  This is a small sample page. In the workshop you copy the AI box
+  (the part between the "AI BOX START" and "AI BOX END" comments)
+  into YOUR OWN website.
+
+  How to open it: double-click this file, or right-click it in VS Code
+  and choose "Open with Live Server".
+
+  ⚠ WARNING: Level 1 puts your API key inside ai.js, and anyone can read
+  that file. Never put this version on the internet. Level 2 fixes it.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Crumbs Bakery</title>
+  <!-- Your own CSS file. Style the AI box there so it matches your site. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Sweet Crumbs Bakery 🍰</h1>
+  <p>Fresh cakes every day. Open 9am to 9pm.</p>
+
+  <!-- ===================== AI BOX START ===================== -->
+  <!-- Copy everything from here to "AI BOX END" into your own page. -->
+  <div class="ai-box">
+    <h3>Ask our assistant</h3>
+
+    <!-- Questions and answers appear inside this div. -->
+    <div id="ai-chat"></div>
+
+    <!-- maxlength stops long typing. (Lab 3 shows this alone is NOT security.) -->
+    <input id="ai-input" maxlength="300" placeholder="Type your question...">
+    <button id="ai-send">Send</button>
+
+    <!-- Developer panel: shows exactly what was sent to Gemini and what came back.
+         Click "What happened" after asking a question. Great for learning! -->
+    <details class="ai-dev">
+      <summary>🔍 What happened (for developers)</summary>
+      <h4>① What we SENT to Gemini (input)</h4>
+      <pre id="ai-sent"></pre>
+      <h4>② What Gemini SENT BACK (output)</h4>
+      <pre id="ai-received"></pre>
+      <h4>③ Summary</h4>
+      <p id="ai-stats"></p>
+    </details>
+
+    <p class="ai-note">AI answers may be wrong.</p>
+  </div>
+  <!-- ====================== AI BOX END ====================== -->
+
+  <!-- Load the JavaScript last, so the HTML above already exists when it runs. -->
+  <script src="ai.js"></script>
+</body>
+</html>
