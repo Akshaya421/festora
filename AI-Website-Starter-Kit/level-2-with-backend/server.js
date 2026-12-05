@@ -14,7 +14,7 @@ const app = express();
 // 1. CONFIGURATION
 // --------------------------------------------------
 
-app.use(express.json({ limit: "2kb" }));
+app.use(express.json({ limit: "20kb" }));
 
 const API_KEY = process.env.GEMINI_API_KEY;
 const MODEL = process.env.MODEL;
@@ -22,7 +22,7 @@ const MOCK = process.env.MOCK === "1";
 const PORT = process.env.PORT || 3000;
 
 // Main FEST website is located at repository root
-const WEBSITE_ROOT = path.resolve(__dirname, "../../..");
+const WEBSITE_ROOT = path.resolve(__dirname, "../..");
 
 console.log("Website root:", WEBSITE_ROOT);
 
@@ -101,7 +101,18 @@ function tooManyRequests(ip) {
 
 app.post("/api/ask", async (req, res) => {
   const question = String(req.body?.question || "").trim();
-
+const events = Array.isArray(req.body?.events)
+  ? req.body.events.slice(0, 30).map(event => ({
+      title: String(event.title || "").slice(0, 100),
+      category: String(event.category || "").slice(0, 50),
+      date: String(event.date || "").slice(0, 30),
+      start: String(event.start || "").slice(0, 20),
+      end: String(event.end || "").slice(0, 20),
+      venue: String(event.venue || "").slice(0, 100),
+      price: Number(event.price) || 0,
+      description: String(event.description || "").slice(0, 250)
+    }))
+  : [];
   console.log("📥 User question:", question);
 
   // Validate question
@@ -119,7 +130,7 @@ app.post("/api/ask", async (req, res) => {
   }
 
   // Check cache
-  const key = question.toLowerCase();
+  const key = question.toLowerCase() + JSON.stringify(events);
 
   if (cache.has(key)) {
     console.log("💾 Answer from cache");
@@ -146,32 +157,50 @@ app.post("/api/ask", async (req, res) => {
   }
 
   // Call Gemini
+
+
+  // Call Gemini
   try {
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
       {
         method: "POST",
-
         headers: {
           "Content-Type": "application/json",
           "x-goog-api-key": API_KEY
         },
-
         body: JSON.stringify({
           system_instruction: {
-            parts: [
-              { text: SYSTEM_PROMPT }
-            ]
+            parts: [{ text: SYSTEM_PROMPT }]
           },
-
           contents: [
             {
               role: "user",
               parts: [
-                { text: question }
+                {
+                  text: `
+CURRENT PUBLISHED FEST EVENTS:
+${JSON.stringify(events, null, 2)}
+
+VISITOR QUESTION:
+${question}
+
+RULES:
+1. Answer using the published event information above.
+2. Count only the events provided.
+3. If an event is not listed, say it is not currently listed.
+4. Include dates, venues and prices when relevant.
+5. Never invent events or booking availability.
+6. Keep answers friendly and concise.
+                  `
+                }
               ]
             }
-          ]
+          ],
+          generationConfig: {
+            temperature: 0.4,
+            maxOutputTokens: 300
+          }
         })
       }
     );
@@ -180,7 +209,6 @@ app.post("/api/ask", async (req, res) => {
 
     if (!response.ok) {
       console.error("Gemini API error:", data);
-
       return res.status(502).json({
         error: "AI is busy. Please try again soon."
       });
@@ -191,19 +219,17 @@ app.post("/api/ask", async (req, res) => {
       "Sorry, I couldn't generate an answer. Please try again.";
 
     cache.set(key, answer);
-
     console.log("🤖 Gemini answer:", answer);
 
     return res.json({ answer });
 
   } catch (error) {
     console.error("Chatbot error:", error);
-
     return res.status(500).json({
       error: "Something went wrong. Please try again."
     });
   }
-});
+
 
 // --------------------------------------------------
 // 5. START SERVER
