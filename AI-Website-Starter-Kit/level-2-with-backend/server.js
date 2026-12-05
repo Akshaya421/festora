@@ -15,7 +15,24 @@ const app = express();
 // --------------------------------------------------
 
 app.use(express.json({ limit: "20kb" }));
+// Allow GitHub Pages frontend to access Render backend
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
 
+  if (origin === "https://akshaya421.github.io") {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
+
+  res.setHeader("Vary", "Origin");
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(204);
+  }
+
+  next();
+});
 const API_KEY = process.env.GEMINI_API_KEY;
 const MODEL = process.env.MODEL;
 const MOCK = process.env.MOCK === "1";
@@ -223,13 +240,17 @@ RULES:
 
     return res.json({ answer });
 
-  } catch (error) {
+    } catch (error) {
     console.error("Chatbot error:", error);
     return res.status(500).json({
       error: "Something went wrong. Please try again."
     });
   }
+}); // CLOSE THE /api/ask ROUTE
 
+
+// --------------------------------------------------
+// 5. START SERVER
 
 // --------------------------------------------------
 // 5. START SERVER
